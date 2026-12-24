@@ -1,4 +1,6 @@
 ---
+import { SITE_LINKS } from '../../data/spotmetal-truth';
+
 interface Heading {
   id: string;
   text: string;
@@ -10,23 +12,20 @@ interface Props {
 }
 
 const { headings = [] } = Astro.props;
-
-const whatsappUrl = "https://api.whatsapp.com/send/?phone=8801611032464&text=Hello+Spotmetal+Support%2C+I+need+help+to+setup.&type=phone_number&app_absent=0";
 ---
 
-<aside class="w-full lg:w-72 flex-shrink-0 lg:sticky lg:top-24 lg:h-[calc(100vh-6rem)] overflow-y-auto pl-6 space-y-10 select-none py-6 hidden xl:block custom-scrollbar">
-  <!-- On-Page Headings -->
+<aside class="w-full lg:w-64 xl:w-72 shrink-0 lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] overflow-y-auto pl-6 space-y-8 select-none py-6 hidden xl:block">
   {headings.length > 0 && (
-    <div class="space-y-4">
-      <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+    <div class="space-y-3">
+      <div class="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#78716C]">
         On This Page
       </div>
-      <ul id="toc-list" class="space-y-2.5 text-xs sm:text-sm font-sans border-l border-white/10 pl-4">
-        {headings.map(h => (
+      <ul id="toc-list" class="space-y-2 text-xs font-sans border-l border-[#E7E2D8] dark:border-[#262422] pl-4">
+        {headings.map((h) => (
           <li>
-            <a 
+            <a
               href={`#${h.id}`}
-              class="toc-link block text-slate-400 hover:text-amber-400 transition-colors line-clamp-1 py-1 leading-snug"
+              class="toc-link block text-[#78716C] hover:text-[#9A7214] dark:hover:text-[#D4AF37] transition-colors line-clamp-1 py-0.5 leading-snug"
               data-id={h.id}
             >
               {h.text}
@@ -37,52 +36,50 @@ const whatsappUrl = "https://api.whatsapp.com/send/?phone=8801611032464&text=Hel
     </div>
   )}
 
-  <!-- Quick Developer Support Card -->
-  <div class="p-6 rounded-3xl bg-[#1A1B20] border border-white/10 space-y-5 shadow-lg">
-    <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
-      <span class="text-sm">💬</span>
-      <span>Need Help?</span>
-    </div>
-    <p class="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-      Chat directly with a SpotMetal integration engineer for formula setup assistance.
+  <div class="p-5 rounded-2xl bg-white dark:bg-[#131315] border border-[#E7E2D8] dark:border-[#262422] space-y-4 shadow-[0_1px_2px_rgba(20,20,19,0.04),0_12px_28px_-16px_rgba(20,20,19,0.12)]">
+    <div class="tag-label text-[#9A7214] dark:text-[#D4AF37]">Merchant Support</div>
+    <p class="text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+      Need help configuring formulas, Spot Price Lock, or buyback workflows?
     </p>
-    <a 
-      href={whatsappUrl} 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      class="block w-full text-center py-3 px-4 rounded-xl gradient-gold-btn text-slate-950 font-sans font-bold text-xs sm:text-sm shadow-md"
+    <a
+      href={SITE_LINKS.whatsapp}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block w-full text-center py-2.5 px-4 rounded-full cta-primary font-semibold text-xs"
     >
       Ask on WhatsApp ↗
     </a>
-    <a 
-      href="mailto:support@qbytesoft.com" 
-      class="block text-center text-xs font-mono text-slate-400 hover:text-white transition-colors pt-1"
+    <a
+      href={`mailto:${SITE_LINKS.supportEmail}`}
+      class="block text-center text-xs font-mono text-[#78716C] hover:text-[#141413] dark:hover:text-[#F5F2EB] transition-colors"
     >
-      support@qbytesoft.com
+      {SITE_LINKS.supportEmail}
     </a>
   </div>
 </aside>
 
 <script>
-  // Active Heading Scroll Spy
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        document.querySelectorAll('.toc-link').forEach(link => {
-          if (link.getAttribute('data-id') === id) {
-            link.classList.add('text-amber-400', 'font-bold', 'pl-1.5');
-            link.classList.remove('text-slate-400');
-          } else {
-            link.classList.remove('text-amber-400', 'font-bold', 'pl-1.5');
-            link.classList.add('text-slate-400');
-          }
-        });
-      }
-    });
-  }, { rootMargin: '-80px 0px -70% 0px' });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          document.querySelectorAll('.toc-link').forEach((link) => {
+            if (link.getAttribute('data-id') === id) {
+              link.classList.add('text-[#9A7214]', 'dark:text-[#D4AF37]', 'font-semibold');
+              link.classList.remove('text-[#78716C]');
+            } else {
+              link.classList.remove('text-[#9A7214]', 'dark:text-[#D4AF37]', 'font-semibold');
+              link.classList.add('text-[#78716C]');
+            }
+          });
+        }
+      });
+    },
+    { rootMargin: '-80px 0px -70% 0px' },
+  );
 
-  document.querySelectorAll('h2[id], h3[id]').forEach(heading => {
+  document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
     observer.observe(heading);
   });
 </script>

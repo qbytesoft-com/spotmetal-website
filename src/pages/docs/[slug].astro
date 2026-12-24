@@ -2,12 +2,13 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import DocsSidebar from '../../components/docs/DocsSidebar.astro';
 import TableOfContents from '../../components/docs/TableOfContents.astro';
-import { docArticles, docCategories, type DocArticle } from '../../data/docs';
+import { DocsAgentPanel } from '../../components/docs/DocsAgentPanel';
+import { docArticles, type DocArticle } from '../../data/docs';
 
 export function getStaticPaths() {
-  return Object.keys(docArticles).map(slug => ({
+  return Object.keys(docArticles).map((slug) => ({
     params: { slug },
-    props: { article: docArticles[slug] }
+    props: { article: docArticles[slug] },
   }));
 }
 
@@ -17,127 +18,139 @@ interface Props {
 
 const { article } = Astro.props;
 
-// Calculate Next & Prev Articles
 const allSlugs = Object.keys(docArticles);
 const currentIndex = allSlugs.indexOf(article.slug);
 const prevArticle = currentIndex > 0 ? docArticles[allSlugs[currentIndex - 1]] : null;
 const nextArticle = currentIndex < allSlugs.length - 1 ? docArticles[allSlugs[currentIndex + 1]] : null;
 ---
 
-<DocsLayout 
+<DocsLayout
   title={article.title}
   description={article.description}
   slug={article.slug}
   category={article.categoryTitle}
 >
   <div class="flex flex-col lg:flex-row gap-10 xl:gap-16 items-start w-full max-w-full min-w-0 overflow-x-hidden">
-    <!-- Left Navigation Sidebar (Desktop + Mobile Drawer) -->
     <DocsSidebar currentSlug={article.slug} />
 
-    <!-- Center Content Canvas -->
-    <article class="flex-1 w-full max-w-4xl xl:max-w-5xl space-y-10 py-4 sm:py-6 min-w-0 overflow-x-hidden">
-      <!-- Breadcrumb Trail -->
-      <nav class="flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-400 overflow-x-auto whitespace-nowrap pb-1">
-        <a href="/docs" class="hover:text-white transition-colors">Docs</a>
+    <article class="flex-1 w-full max-w-4xl xl:max-w-5xl space-y-8 py-4 sm:py-6 min-w-0 overflow-x-hidden">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono text-[#78716C] overflow-x-auto whitespace-nowrap pb-1">
+        <a href="/docs" class="hover:text-[#141413] dark:hover:text-[#F5F2EB] transition-colors">Docs</a>
         <span>/</span>
-        <span class="text-slate-500">{article.categoryTitle}</span>
+        <span>{article.categoryTitle.replace(/^\d+\.\s*/, '')}</span>
         <span>/</span>
-        <span class="text-amber-400 font-semibold">{article.title}</span>
+        <span class="text-[#9A7214] dark:text-[#D4AF37] font-medium">{article.title}</span>
       </nav>
 
-      <!-- Article Header -->
-      <div class="space-y-4 pb-8 border-b border-white/10">
-        <div class="tag-label text-[#FF5E36] font-mono">
-          {article.categoryTitle}
-        </div>
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-title text-white font-medium tracking-tight leading-tight">
-          {article.title}
-        </h1>
-        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-mono text-slate-400 pt-2">
-          <span>⏱️ {article.readingTime}</span>
-          <span>•</span>
-          <span>📅 {article.lastUpdated}</span>
-        </div>
+      <!-- AGENT VIEW -->
+      <div data-agent-only>
+        <DocsAgentPanel
+          client:load
+          title={article.title}
+          slug={article.slug}
+          category={article.categoryTitle}
+          description={article.description}
+          markdown={article.markdown}
+        />
       </div>
 
-      <!-- Mobile On-Page Table of Contents Dropdown (Visible on <xl screens) -->
-      {article.headings.length > 0 && (
-        <div class="xl:hidden p-4 rounded-2xl bg-[#1A1B20] border border-white/10 space-y-2">
-          <details class="group">
-            <summary class="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-300 cursor-pointer list-none">
-              <span>On This Page ({article.headings.length} Sections)</span>
-              <span class="text-amber-400 transition-transform group-open:rotate-180">▾</span>
-            </summary>
-            <ul class="pt-3 space-y-2 text-xs font-sans border-t border-white/10 mt-3 pl-2">
-              {article.headings.map(h => (
-                <li>
-                  <a href={`#${h.id}`} class="block text-slate-300 hover:text-amber-400 py-0.5">
-                    • {h.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
+      <!-- HUMAN VIEW -->
+      <div data-human-only class="space-y-8">
+        <div class="space-y-3 pb-7 border-b border-[#E7E2D8] dark:border-[#262422]">
+          <div class="tag-label text-[#9A7214] dark:text-[#D4AF37]">{article.categoryTitle.replace(/^\d+\.\s*/, '')}</div>
+          <h1 class="text-3xl sm:text-5xl font-title text-[#141413] dark:text-[#F5F2EB] font-bold tracking-tight leading-tight">
+            {article.title}
+          </h1>
+          <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{article.description}</p>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-[#78716C] pt-1">
+            <span>{article.readingTime}</span>
+            <span>·</span>
+            <span>Verified {article.lastUpdated}</span>
+          </div>
         </div>
-      )}
 
-      <!-- Main Article Prose -->
-      <div id="docs-prose-container" class="docs-content max-w-none font-sans text-slate-200 leading-[1.85] space-y-6 overflow-hidden">
-        <Fragment set:html={article.content} />
-      </div>
+        {article.headings.length > 0 && (
+          <div class="xl:hidden p-4 rounded-2xl bg-white dark:bg-[#131315] border border-[#E7E2D8] dark:border-[#262422] space-y-2">
+            <details class="group">
+              <summary class="flex items-center justify-between text-xs font-mono font-semibold uppercase tracking-wider text-[#57534E] dark:text-[#A8A29E] cursor-pointer list-none">
+                <span>On This Page ({article.headings.length} Sections)</span>
+                <span class="text-[#9A7214] dark:text-[#D4AF37] transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <ul class="pt-3 space-y-2 text-xs font-sans border-t border-[#E7E2D8] dark:border-[#262422] mt-3 pl-2">
+                {article.headings.map((h) => (
+                  <li>
+                    <a href={`#${h.id}`} class="block text-[#57534E] dark:text-[#A8A29E] hover:text-[#9A7214] dark:hover:text-[#D4AF37] py-0.5">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
+        )}
 
-      <!-- Next / Previous Navigation Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-10 border-t border-white/10 mt-16">
-        {prevArticle ? (
-          <a 
-            href={`/docs/${prevArticle.slug}`}
-            class="p-5 sm:p-8 rounded-3xl bg-[#1A1B20] border border-white/10 hover:border-amber-500/40 transition-all group space-y-2 block shadow-lg"
-          >
-            <div class="text-xs font-mono text-slate-400">← PREVIOUS</div>
-            <div class="text-base sm:text-lg font-bold text-white font-title group-hover:text-amber-400 transition-colors">
-              {prevArticle.title}
-            </div>
-          </a>
-        ) : <div />}
+        <div id="docs-prose-container" class="docs-content max-w-none font-sans leading-[1.85] space-y-6 overflow-hidden">
+          <Fragment set:html={article.content} />
+        </div>
 
-        {nextArticle ? (
-          <a 
-            href={`/docs/${nextArticle.slug}`}
-            class="p-5 sm:p-8 rounded-3xl bg-[#1A1B20] border border-white/10 hover:border-amber-500/40 transition-all group space-y-2 block text-left sm:text-right shadow-lg"
-          >
-            <div class="text-xs font-mono text-slate-400">NEXT →</div>
-            <div class="text-base sm:text-lg font-bold text-white font-title group-hover:text-amber-400 transition-colors">
-              {nextArticle.title}
-            </div>
-          </a>
-        ) : <div />}
+        <!-- Prev / Next Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-10 border-t border-[#E7E2D8] dark:border-[#262422] mt-14">
+          {prevArticle ? (
+            <a
+              href={`/docs/${prevArticle.slug}`}
+              class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#131315] border border-[#E7E2D8] dark:border-[#262422] hover:border-[#9A7214] dark:hover:border-[#D4AF37] transition-colors group space-y-1.5 block"
+            >
+              <div class="text-xs font-mono text-[#78716C]">← PREVIOUS GUIDE</div>
+              <div class="text-base font-bold text-[#141413] dark:text-[#F5F2EB] font-title group-hover:text-[#9A7214] dark:group-hover:text-[#D4AF37] transition-colors">
+                {prevArticle.title}
+              </div>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextArticle ? (
+            <a
+              href={`/docs/${nextArticle.slug}`}
+              class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#131315] border border-[#E7E2D8] dark:border-[#262422] hover:border-[#9A7214] dark:hover:border-[#D4AF37] transition-colors group space-y-1.5 block text-left sm:text-right"
+            >
+              <div class="text-xs font-mono text-[#78716C]">NEXT GUIDE →</div>
+              <div class="text-base font-bold text-[#141413] dark:text-[#F5F2EB] font-title group-hover:text-[#9A7214] dark:group-hover:text-[#D4AF37] transition-colors">
+                {nextArticle.title}
+              </div>
+            </a>
+          ) : (
+            <div />
+          )}
+        </div>
       </div>
     </article>
 
-    <!-- Right Column: Table of Contents (Desktop xl+) -->
-    <TableOfContents headings={article.headings} />
+    <div data-human-only class="hidden xl:block">
+      <TableOfContents headings={article.headings} />
+    </div>
   </div>
 </DocsLayout>
 
 <script>
-  // Add copy button to pre code blocks
-  document.querySelectorAll('pre').forEach(pre => {
+  document.querySelectorAll('.docs-content pre').forEach((pre) => {
     const wrapper = document.createElement('div');
     wrapper.className = 'relative group my-6 overflow-x-auto';
     pre.parentNode?.insertBefore(wrapper, pre);
     wrapper.appendChild(pre);
 
     const btn = document.createElement('button');
-    btn.className = 'absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-mono transition-all border border-white/10 flex items-center gap-1.5 shadow-md';
-    btn.innerHTML = '<span>📋</span><span>Copy</span>';
+    btn.type = 'button';
+    btn.className =
+      'absolute top-3 right-3 px-3 py-1 rounded-full bg-[#F3EFE8] dark:bg-[#1B1A19] text-[#141413] dark:text-[#F5F2EB] text-xs font-mono transition-colors border border-[#E7E2D8] dark:border-[#262422] cursor-pointer';
+    btn.textContent = 'Copy';
 
     btn.addEventListener('click', async () => {
-      const code = pre.innerText;
-      await navigator.clipboard.writeText(code);
-      btn.innerHTML = '<span class="text-amber-400">✓</span><span class="text-amber-400">Copied!</span>';
+      await navigator.clipboard.writeText(pre.textContent || '');
+      btn.textContent = 'Copied';
       setTimeout(() => {
-        btn.innerHTML = '<span>📋</span><span>Copy</span>';
-      }, 2000);
+        btn.textContent = 'Copy';
+      }, 1800);
     });
 
     wrapper.appendChild(btn);

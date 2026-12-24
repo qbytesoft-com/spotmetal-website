@@ -4,83 +4,76 @@ export const GET: APIRoute = async () => {
   const siteUrl = 'https://spotmetal.qbytesoft.com';
 
   const mcpServerCard = {
-    $schema: "https://modelcontextprotocol.io/schema/server-card.json",
-    name: "spotmetal-mcp-server",
-    version: "1.0.0",
-    description: "Model Context Protocol server for SpotMetal Shopify precious metals calculation, live rates sync, and scrap buyback appraisals.",
+    $schema: 'https://modelcontextprotocol.io/schema/server-card.json',
+    name: 'spotmetal-mcp-server',
+    version: '2.5.0',
+    description:
+      'Verified product & Shopify Sidekick tool catalog for SpotMetal — live precious metal pricing, 4-tier formula rules, Spot Price Lock, and Buyback appraisals on Shopify.',
     homepage: siteUrl,
-    repository: "https://github.com/qbytesoft-com/spotmetal-website",
     vendor: {
-      name: "SpotMetal Technologies / QByteSoft",
-      url: "https://qbytesoft.com",
-      support: "mailto:support@qbytesoft.com"
+      name: 'SpotMetal Technologies / QByteSoft',
+      url: 'https://qbytesoft.com',
+      support: 'mailto:support@qbytesoft.com',
     },
     capabilities: {
       tools: true,
       resources: true,
-      prompts: false
+      prompts: false,
     },
+    resources: [
+      { uri: `${siteUrl}/llms.txt`, name: 'SpotMetal Concise Index (llms.txt)' },
+      { uri: `${siteUrl}/llms-full.txt`, name: 'SpotMetal Complete Knowledge Base (llms-full.txt)' },
+    ],
     tools: [
       {
-        name: "calculate_spot_price",
-        description: "Calculate dynamic retail or wholesale jewelry price given spot metal rate, karat purity, weight, and formula parameters.",
+        name: 'get_live_metal_rates',
+        description:
+          'Returns live Gold (XAU), Silver (XAG), Platinum (XPT), and Palladium (XPD) Spot, Bid, and Ask rates across configured currencies, plus active provider, benchmark (LBMA/MCX/IBJA), and pricing basis.',
         parameters: {
-          type: "object",
-          properties: {
-            metal: {
-              type: "string",
-              enum: ["gold", "silver", "platinum", "palladium"],
-              description: "Precious metal type"
-            },
-            karat: {
-              type: "string",
-              description: "Karat purity (e.g. 24K, 22K, 18K, 14K, 10K, 925, 999)"
-            },
-            weightGrams: {
-              type: "number",
-              description: "Fine weight in grams"
-            },
-            makingCharges: {
-              type: "number",
-              description: "Fixed or per-gram craftsmanship charge"
-            },
-            minimumPrice: {
-              type: "number",
-              description: "Hard price floor boundary"
-            }
-          },
-          required: ["metal", "karat", "weightGrams"]
-        }
-      },
-      {
-        name: "get_live_rates",
-        description: "Retrieve real-time commodities spot price for Gold (XAU), Silver (XAG), Platinum (XPT), and Palladium (XPD) in specified currency.",
-        parameters: {
-          type: "object",
+          type: 'object',
           properties: {
             currency: {
-              type: "string",
-              default: "USD",
-              description: "ISO currency code (USD, EUR, GBP, AED, CAD, AUD, CHF)"
-            }
-          }
-        }
+              type: 'string',
+              default: 'USD',
+              description: 'ISO currency code (22 supported currencies including USD, EUR, GBP, CHF, CAD, AUD, INR, AED, JPY)',
+            },
+          },
+        },
       },
       {
-        name: "appraise_scrap_buyback",
-        description: "Compute instant customer trade-in scrap gold valuation based on current live melt rates, merchant discount margin, and gram mass.",
+        name: 'search_metal_products',
+        description:
+          'Searches SpotMetal-configured Shopify products and variants by title query, metal type, or Stop-Loss Draft status, returning purity, fine weight, calculated price, and floor status.',
         parameters: {
-          type: "object",
+          type: 'object',
           properties: {
-            metal: { type: "string", enum: ["gold", "silver", "platinum"] },
-            karat: { type: "string" },
-            weightGrams: { type: "number" },
-            payoutMethod: { type: "string", enum: ["cash", "store_credit"] }
+            query: { type: 'string', description: 'Product or variant search term' },
+            metal: { type: 'string', enum: ['gold', 'silver', 'platinum', 'palladium'] },
+            stopLossOnly: { type: 'boolean', description: 'Return only variants currently in Floor Draft status' },
           },
-          required: ["metal", "karat", "weightGrams"]
-        }
-      }
-    ]
+        },
+      },
+      {
+        name: 'list_pricing_formulas',
+        description:
+          'Lists configured PricingFormulas (base premium %, fixed costs, Compare At margin %, sync interval, price-change threshold), Collection/Product Type FormulaRules, and CategorySyncSchedules.',
+        parameters: {
+          type: 'object',
+          properties: {},
+        },
+      },
+      {
+        name: 'list_buyback_orders',
+        description:
+          'Retrieves recent customer buyback submissions and trade-in quotes filtered by status (OPEN, PROCESSED, COMPLETED, CANCELLED).',
+        parameters: {
+          type: 'object',
+          properties: {
+            status: { type: 'string', enum: ['OPEN', 'PROCESSED', 'COMPLETED', 'CANCELLED'] },
+          },
+        },
+      },
+    ],
   };
 
   return new Response(JSON.stringify(mcpServerCard, null, 2), {

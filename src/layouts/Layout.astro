@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import GsapAnimations from '../components/GsapAnimations.astro';
 import WebMcpProvider from '../components/WebMcpProvider.astro';
+import { SITE_LINKS, VERIFIED_FAQS } from '../data/spotmetal-truth';
 
 interface Props {
   title?: string;
@@ -11,136 +11,97 @@ interface Props {
 }
 
 const {
-  title = "SpotMetal — Live Gold & Precious Metal Pricing for Shopify",
-  description = "Connect Shopify stores to real-time Gold, Silver, Platinum, and Palladium spot prices. Automate dynamic jewelry variant pricing, protect margin floors, and power a circular buyback trade-in loop.",
-  image = "/banners/spotmetal_brand_feature_overview_1787440758826.jpg",
-  canonicalUrl = "https://spotmetal.qbytesoft.com"
+  title = 'SpotMetal — The Precious Metals Commerce Engine for Shopify',
+  description = 'Gold moves every minute. Sell live, lock checkout, and buy back on Shopify Basic through Plus with 5-minute bullion sync, jewelry drift thresholds, 4-minute Spot Price Lock, Stop-Loss floor drafts, 6-template Price Breakups, and Buyback Form Studio.',
+  image = '/banners/spotmetal_brand_feature_overview_1787440758826.jpg',
+  canonicalUrl = SITE_LINKS.siteUrl,
 } = Astro.props;
 
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://spotmetal.qbytesoft.com/#software",
-      "name": "SpotMetal",
-      "applicationCategory": "BusinessApplication, FinTech, E-Commerce Software",
-      "operatingSystem": "Shopify / Web Browser",
-      "softwareVersion": "2.4.0",
-      "description": "Real-time spot precious metal pricing, dynamic karat purity calculation (8K-24K), and scrap jewelry buyback trade-in appraisals for Shopify & Shopify Plus.",
-      "url": "https://spotmetal.qbytesoft.com",
-      "image": "https://spotmetal.qbytesoft.com/spotmetal-3d-icon.jpg",
-      "screenshot": "https://spotmetal.qbytesoft.com/banners/desktop_banner_spot_sync_1787439547210.jpg",
-      "offers": {
-        "@type": "Offer",
-        "price": "49.00",
-        "priceCurrency": "USD",
-        "priceValidUntil": "2027-12-31",
-        "availability": "https://schema.org/InStock",
-        "url": "https://apps.shopify.com/spotmetal-pricing-buyback",
-        "seller": {
-          "@type": "Organization",
-          "name": "SpotMetal Technologies"
-        }
-      },
-      "featureList": [
-        "Sub-minute live spot price sync for Gold, Silver, Platinum & Palladium",
-        "Dynamic Karat purity formula engine (8K-24K, 925 Sterling Silver)",
-        "Hard minimumPrice wholesale margin floor safeguards",
-        "Circular scrap jewelry buyback calculator with 1-click Draft Orders",
-        "Multi-currency ECB exchange rates with spread markup controls",
-        "Multi-location retail boutique branch stock availability"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://spotmetal.qbytesoft.com/#organization",
-      "name": "SpotMetal Technologies",
-      "url": "https://spotmetal.qbytesoft.com",
-      "logo": "https://spotmetal.qbytesoft.com/spotmetal-3d-icon.jpg",
-      "sameAs": [
-        "https://github.com/qbytesoft-com/spotmetal-website",
-        "https://apps.shopify.com/spotmetal-pricing-buyback"
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_LINKS.siteUrl}/#software`,
+      name: 'SpotMetal — Pricing & Buyback',
+      applicationCategory: 'BusinessApplication, FinTech, E-Commerce Software',
+      operatingSystem: 'Shopify / Web Browser',
+      softwareVersion: '2.5.0',
+      description,
+      url: SITE_LINKS.siteUrl,
+      image: `${SITE_LINKS.siteUrl}/spotmetal-3d-icon.jpg`,
+      offers: [
+        { '@type': 'Offer', name: 'Free To Install', price: '0.00', priceCurrency: 'USD', url: SITE_LINKS.shopifyAppStore },
+        { '@type': 'Offer', name: 'Professional', price: '19.00', priceCurrency: 'USD', url: SITE_LINKS.shopifyAppStore },
+        { '@type': 'Offer', name: 'Advanced', price: '49.00', priceCurrency: 'USD', url: SITE_LINKS.shopifyAppStore },
       ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "Technical Support & Sales",
-        "email": "support@qbytesoft.com",
-        "telephone": "+8801611032464",
-        "availableLanguage": ["English", "German", "French", "Spanish", "Arabic"]
-      }
+      featureList: [
+        '3-Mode Sync Control (Auto API, Manual Trigger, Manual Custom Pricing) and per-metal sync sources',
+        'Automated sync floors: 60 min (Free), 15 min (Professional), 5 min (Advanced)',
+        'Separate Jewelry vs. Bullion sync schedules and accumulated $ or % price-change thresholds',
+        'Stop-Loss Bottom Selling Price auto-Draft and auto-Restore protection',
+        'Spot Price Lock (1–120 min, incl. 4–5 min presets) compatible with Shopify Basic through Plus',
+        '11 Online Store 2.0 Theme App Extension blocks including 6-template Product Price Breakup',
+        'Precious Metal Buyback Program with Form Studio, Live Metal Estimator, and Shopify Files uploads',
+        'Multi-Location warehouse shipping and branch pickup availability badges',
+        '4 native Shopify Sidekick AI read tools and App Intent pricing link',
+        '15 Admin languages, 22 supported currencies, and full GDPR webhook compliance',
+      ],
     },
     {
-      "@type": "WebSite",
-      "@id": "https://spotmetal.qbytesoft.com/#website",
-      "url": "https://spotmetal.qbytesoft.com",
-      "name": "SpotMetal",
-      "publisher": {
-        "@id": "https://spotmetal.qbytesoft.com/#organization"
-      }
+      '@type': 'Organization',
+      '@id': `${SITE_LINKS.siteUrl}/#organization`,
+      name: 'SpotMetal Technologies',
+      url: SITE_LINKS.siteUrl,
+      logo: `${SITE_LINKS.siteUrl}/spotmetal-3d-icon.jpg`,
+      sameAs: [SITE_LINKS.shopifyAppStore],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'Merchant Support & Integration Engineering',
+        email: SITE_LINKS.supportEmail,
+        telephone: '+8801611032464',
+        availableLanguage: ['English', 'German', 'French', 'Spanish', 'Italian', 'Dutch', 'Portuguese', 'Polish', 'Turkish', 'Arabic', 'Chinese', 'Japanese', 'Malay', 'Thai'],
+      },
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://spotmetal.qbytesoft.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How does SpotMetal calculate live product prices on Shopify?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SpotMetal connects your Shopify catalog to live commodities exchange feeds (LBMA & GoldAPI). Our formula engine takes metal purity (8K–24K, 925 Silver), fine weight, fabrication fees, and retail markup to recalculate variant prices in real time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will sudden market price drops cause my items to sell below wholesale cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. SpotMetal enforces hard minimumPrice floor boundaries. If the live spot rate falls below your configured floor, the app locks the price at your safety threshold to prevent below-cost selling."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the customer scrap buyback trade-in feature work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SpotMetal embeds an appraisal calculator on your storefront. Customers select their metal type, karat purity, and weight to receive an instant cash or store credit offer. Submissions automatically create isolated BB-* shadow products and 1-click Shopify Draft Orders."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is SpotMetal compatible with Shopify Theme 2.0 and Shopify Plus?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. SpotMetal is 100% built with native Shopify App Bridge, Theme 2.0 app blocks, App Proxy, and GraphQL API batching, with zero legacy Liquid theme modifications."
-          }
-        }
-      ]
-    }
-  ]
+      '@type': 'WebSite',
+      '@id': `${SITE_LINKS.siteUrl}/#website`,
+      url: SITE_LINKS.siteUrl,
+      name: 'SpotMetal',
+      publisher: { '@id': `${SITE_LINKS.siteUrl}/#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_LINKS.siteUrl}/#faq`,
+      mainEntity: VERIFIED_FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.title,
+        acceptedAnswer: { '@type': 'Answer', text: f.content },
+      })),
+    },
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/jpeg" href="/spotmetal-3d-icon.jpg" />
     <meta name="generator" content={Astro.generator} />
-
-    <!-- Canonical URL -->
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content="shopify gold price app, live spot gold price sync shopify, dynamic karat gold formula shopify, shopify jewelry scrap buyback calculator, precious metals live ticker shopify theme, bullion price automation shopify, lbma gold live feed shopify, margin floor guard jewelry ecommerce" />
+    <meta
+      name="keywords"
+      content="shopify gold price app, live spot gold price sync shopify, jewelry price breakup shopify, spot price lock shopify basic, bullion cart timer shopify, shopify scrap gold buyback calculator, shopify sidekick precious metals"
+    />
     <meta name="author" content="SpotMetal Technologies" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
@@ -148,30 +109,44 @@ const structuredData = {
     <meta property="og:image" content={image} />
     <meta property="og:site_name" content="SpotMetal" />
 
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
 
-    <!-- Agent & LLM Discovery Standards -->
+    <!-- Agent & LLM Discovery -->
     <link rel="llms-txt" href="/llms.txt" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/json" href="/.well-known/ai-plugin.json" title="AI Plugin Manifest" />
     <link rel="alternate" type="application/json" href="/.well-known/mcp.json" title="MCP Server Card" />
 
-    <!-- JSON-LD Structured Data for AEO & Google SGE -->
+    <!-- Pre-hydration Theme (Light Default) & View Mode Sync -->
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = window.localStorage.getItem('spotmetal:theme');
+          var theme = savedTheme === 'dark' ? 'dark' : 'light';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          var p = new URLSearchParams(window.location.search);
+          var q = (p.get('view') || p.get('mode') || '').toLowerCase();
+          var savedView = window.localStorage.getItem('spotmetal:view-mode');
+          var view = q === 'agent' || q === 'human' ? q : savedView === 'agent' ? 'agent' : 'human';
+          document.documentElement.dataset.viewMode = view;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.viewMode = 'human';
+        }
+      })();
+    </script>
+
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="bg-[#070A0F] text-slate-100 min-h-screen flex flex-col font-sans overflow-x-clip relative selection:bg-amber-500/30 selection:text-white">
-    <!-- Ambient Background Spotlights -->
-    <div class="ambient-spotlight top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-amber-500/10"></div>
-    <div class="ambient-spotlight top-[35%] left-[-100px] w-[600px] h-[600px] bg-amber-500/5"></div>
-    <div class="ambient-spotlight top-[70%] right-[-100px] w-[700px] h-[700px] bg-amber-500/8"></div>
-
+  <body class="bg-[#FAF8F5] text-[#141413] dark:bg-[#0A0A0B] dark:text-[#F5F2EB] min-h-screen flex flex-col font-sans overflow-x-clip relative selection:bg-[#9A7214]/20 dark:selection:bg-[#D4AF37]/30">
     <slot />
-    <GsapAnimations />
     <WebMcpProvider />
   </body>
 </html>
