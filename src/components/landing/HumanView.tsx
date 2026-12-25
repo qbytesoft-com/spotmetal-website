@@ -22,6 +22,7 @@ import { BlurAccordion } from '../motion-brew/blur-accordion';
 import { NumberTicker } from '../affectui/number-ticker';
 import { InteractiveWorkbench } from './InteractiveWorkbench';
 import { WidgetScrollShowcase } from './WidgetScrollShowcase';
+import { ShopifyBagIcon } from '../shared/ShopifyBagIcon';
 import {
   PRICING_TIERS,
   SITE_LINKS,
@@ -128,9 +129,13 @@ export function HumanView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left Editorial Column (7 cols) */}
         <div className="lg:col-span-7 space-y-7">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#131315] border border-[#E7E2D8] dark:border-[#262422] text-xs font-mono text-[#57534E] dark:text-[#A8A29E] shadow-xs">
-            <span className="text-[#9A7214] dark:text-[#D4AF37]">●</span>
-            <span>Precious Metals Commerce Engine · Shopify Basic through Plus</span>
+          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#131315] border border-[#E7E2D8] dark:border-[#262422] text-xs font-mono text-[#57534E] dark:text-[#A8A29E] shadow-xs">
+            <ShopifyBagIcon className="h-3.5 w-auto shrink-0" />
+            <span className="text-[#141413] dark:text-[#F5F2EB] font-medium">Shopify Public App</span>
+            <span className="text-[#D6CEBE] dark:text-[#3A3631]">·</span>
+            <span>Official Shopify Partner (QByteSoft)</span>
+            <span className="text-[#D6CEBE] dark:text-[#3A3631]">·</span>
+            <span className="text-[#9A7214] dark:text-[#D4AF37] font-medium">50+ Trusted Stores</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-[3.65rem] font-bold text-[#141413] dark:text-[#F5F2EB] tracking-tight leading-[1.06]">
@@ -165,7 +170,8 @@ export function HumanView() {
               strength={0.25}
               className="cta-primary !rounded-full !px-7 !py-3.5 !text-sm sm:!text-base !font-semibold"
             >
-              <span>Start 7-Day Free Trial</span>
+              <ShopifyBagIcon inverted className="h-4 w-auto shrink-0" />
+              <span>Install on Shopify — 7-Day Free Trial</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </MagneticButton>
 
@@ -186,19 +192,19 @@ export function HumanView() {
             </button>
           </div>
 
-          {/* Grounded Trust Bar */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-[#78716C] dark:text-[#A8A29E]">
+          {/* Grounded Shopify Partner & Merchant Trust Row */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-[#78716C] dark:text-[#A8A29E]">
+            <span className="inline-flex items-center gap-1.5 text-[#44403C] dark:text-[#D6D3CE] font-medium">
+              <Check className="size-3.5 text-[#9A7214] dark:text-[#D4AF37]" aria-hidden="true" />
+              Trusted by 50+ Shopify jewelers, bullion dealers &amp; buyback stores
+            </span>
             <span className="inline-flex items-center gap-1.5">
               <Check className="size-3.5 text-[#9A7214] dark:text-[#D4AF37]" aria-hidden="true" />
-              Free plan forever · 7-day paid trials
+              Available on the Shopify App Store
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Check className="size-3.5 text-[#9A7214] dark:text-[#D4AF37]" aria-hidden="true" />
               Zero theme code edits
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="size-3.5 text-[#9A7214] dark:text-[#D4AF37]" aria-hidden="true" />
-              Support &lt; 6 hrs via Email &amp; WhatsApp
             </span>
           </div>
         </div>
@@ -350,14 +356,14 @@ export function HumanView() {
         )}
       </section>
 
-      {/* ═══════════════════ VERIFIED CAPABILITY METRICS BAR ═══════════════════ */}
+      {/* ═══════════════════ VERIFIED TRUST & CAPABILITY METRICS BAR ═══════════════════ */}
       <section className="border-b border-[#E7E2D8] dark:border-[#262422] bg-white/70 dark:bg-[#0E0E10]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
           {[
+            { value: '50+ Stores', label: 'Trusted Shopify Clients', sub: 'Jewelers, bullion dealers & buyback shops' },
             { value: '5 min', label: 'Fastest Auto-Sync Floor', sub: '5m Advanced · 15m Pro · 60m Free' },
             { value: '11 Blocks', label: 'Online Store 2.0 Widgets', sub: 'Incl. 6 Price Breakup Templates' },
-            { value: '1–120 min', label: 'Spot Price Lock Timer', sub: 'Works on Shopify Basic through Plus' },
-            { value: '15 / 22', label: 'Languages & Currencies', sub: 'Global localization + custom FX' },
+            { value: '1–120 min', label: 'Spot Price Lock Timer', sub: 'Shopify Basic through Plus · 15 languages' },
           ].map((stat) => (
             <div key={stat.label} className="space-y-1">
               <div className="text-2xl sm:text-3xl font-bold font-title text-[#141413] dark:text-[#F5F2EB] tabular-nums">

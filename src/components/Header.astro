@@ -14,7 +14,7 @@ import { SITE_LINKS } from '../data/spotmetal-truth';
 
   <!-- Single-Row Minimal Atelier Navigation -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    <!-- Brand Mark -->
+    <!-- Brand Mark + Shopify Public App Lockup -->
     <a href="/" class="flex items-center gap-2.5 group shrink-0">
       <img
         src="/spotmetal-3d-icon.jpg"
@@ -24,10 +24,15 @@ import { SITE_LINKS } from '../data/spotmetal-truth';
       <span class="text-lg font-bold font-title tracking-tight text-[#141413] dark:text-[#F5F2EB]">
         SpotMetal
       </span>
+      <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F3EFE8] dark:bg-[#1B1A19] border border-[#E7E2D8] dark:border-[#262422] text-[10.5px] font-mono text-[#57534E] dark:text-[#A8A29E] tracking-tight">
+        <img src="/brand/shopify/shopify-bag-monotone-black.svg" alt="" aria-hidden="true" class="h-3 w-auto dark:hidden" />
+        <img src="/brand/shopify/shopify-bag-monotone-white.svg" alt="" aria-hidden="true" class="hidden dark:inline-block h-3 w-auto" />
+        <span>for Shopify</span>
+      </span>
     </a>
 
     <!-- Primary Navigation -->
-    <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-[#57534E] dark:text-[#A8A29E]">
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-[#57534E] dark:text-[#A8A29E]">
       <a href="/#live-lab" class="hover:text-[#141413] dark:hover:text-[#F5F2EB] transition-colors">Workbench</a>
       <a href="/#features" class="hover:text-[#141413] dark:hover:text-[#F5F2EB] transition-colors">Capabilities</a>
       <a href="/#widgets" class="hover:text-[#141413] dark:hover:text-[#F5F2EB] transition-colors">Widgets</a>
@@ -36,18 +41,20 @@ import { SITE_LINKS } from '../data/spotmetal-truth';
       <a href="/#faq" class="hover:text-[#141413] dark:hover:text-[#F5F2EB] transition-colors">FAQ</a>
     </nav>
 
-    <!-- Right Controls: Human|Agent + Light/Dark + Primary CTA -->
-    <div class="flex items-center gap-2.5">
-      <ViewModeToggle client:load />
+    <!-- Right Controls: Human|Agent + Light/Dark + Shopify Install CTA -->
+    <div class="flex items-center gap-2">
+      <ViewModeToggle client:load compact showShortcut={false} />
       <ThemeToggle client:load />
 
       <a
         href={SITE_LINKS.shopifyAppStore}
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden sm:inline-flex items-center cta-primary px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap"
+        class="hidden sm:inline-flex items-center gap-1.5 cta-primary px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap"
       >
-        Start Free Trial
+        <img src="/brand/shopify/shopify-bag-monotone-white.svg" alt="" aria-hidden="true" class="h-3.5 w-auto shrink-0 dark:hidden" />
+        <img src="/brand/shopify/shopify-bag-monotone-black.svg" alt="" aria-hidden="true" class="hidden dark:inline-block h-3.5 w-auto shrink-0" />
+        <span>Install on Shopify</span>
       </a>
 
       <!-- Mobile Menu Trigger -->
@@ -78,6 +85,9 @@ import { SITE_LINKS } from '../data/spotmetal-truth';
       <a href="/" class="flex items-center gap-2.5 mobile-menu-link">
         <img src="/spotmetal-3d-icon.jpg" alt="SpotMetal" class="w-7 h-7 rounded-lg object-cover border border-[#E7E2D8] dark:border-[#262422]" />
         <span class="text-base font-bold font-title text-[#141413] dark:text-[#F5F2EB]">SpotMetal</span>
+        <span class="px-2 py-0.5 rounded-full bg-[#F3EFE8] dark:bg-[#1B1A19] border border-[#E7E2D8] dark:border-[#262422] text-[10px] font-mono text-[#57534E] dark:text-[#A8A29E]">
+          for Shopify
+        </span>
       </a>
       <button
         id="mobile-menu-close-btn"
@@ -123,7 +133,7 @@ import { SITE_LINKS } from '../data/spotmetal-truth';
         rel="noopener noreferrer"
         class="block w-full text-center cta-primary py-3.5 rounded-full font-semibold text-sm"
       >
-        Start 7-Day Free Trial on Shopify ↗
+        Install on Shopify — 7-Day Free Trial ↗
       </a>
       <div class="flex items-center justify-between text-xs font-mono text-[#78716C] pt-2 border-t border-[#E7E2D8] dark:border-[#262422]">
         <a href={SITE_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" class="hover:text-[#9A7214] dark:hover:text-[#D4AF37]">

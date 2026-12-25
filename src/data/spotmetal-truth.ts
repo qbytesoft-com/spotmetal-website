@@ -330,7 +330,8 @@ export const APP_PROXY_ROUTES = [
 
 export const LANDING_AGENT_MARKDOWN = `# SpotMetal — Verified Shopify App Specification (Dec 2026)
 
-- **App Name:** SpotMetal — Pricing & Buyback
+- **App Name:** SpotMetal — Pricing & Buyback (Official Shopify Public App by QByteSoft, Shopify Partner)
+- **Trusted By:** 50+ Shopify jewelry houses, bullion dealers, and buyback stores
 - **Platform:** Shopify Basic, Grow, Advanced & Shopify Plus (Online Store 2.0)
 - **Install URL:** https://apps.shopify.com/spotmetal-pricing-buyback
 - **Full Documentation Index:** https://spotmetal.qbytesoft.com/llms.txt
